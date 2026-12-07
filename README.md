@@ -1,37 +1,26 @@
 # (Tên ứng dụng)
 
-- Nhóm: (số nhóm)
-  - Leader: (tên)
-  - FE: (tên)
-  - BE: (tên)
-- Chủ đề: (một câu)
-- Khách hàng: (khách hàng trong danh sách chủ đề)
+- Nhóm: 1
+  - Phúc: Tech Lead, FE
+  - Dũng: BE, QA
+  - Minh: PM
+- Chủ đề: Ứng dụng chia hóa đơn tiệc nhậu cho nhóm bạn, tính tiền mỗi người gồm phí phục vụ và VAT
+- Khách hàng: xR&D
 - Thao tác trình bày: "Bấm 〇〇 thì △△"
 
 ## Cách chạy
 
-Cần Node.js 22 trở lên (`node -v`).
-
-```bash
-npm install
-npm run dev
-```
-
-Mở địa chỉ hiện ra (ví dụ `http://localhost:5173`) trong trình duyệt. Dừng bằng `Ctrl + C`.
-
-Kiểm tra kiểu (TypeScript): `npm run build` phải chạy qua mà không có lỗi.
-
-Không có server hay cơ sở dữ liệu. Dữ liệu được lưu trong `localStorage` của trình duyệt.
+Nhấp đúp index.html để mở
 
 ## Vai trò và file phụ trách
 
 Ứng dụng dùng React + TypeScript (Vite). Mỗi vai trò chỉ sửa file của mình. Nhờ vậy, ba người có thể làm cùng lúc mà không bị xung đột.
 
-| Vai trò | Làm gì | File phụ trách |
-|---|---|---|
-| Leader | Khung ứng dụng, kiểu dữ liệu (giao ước giữa FE và BE), chuyển màn hình, kiểm tra cuối | `src/App.tsx`, `src/types.ts`, `docs/api.md`, `README.md` |
-| FE | Màn hình người dùng nhìn thấy và bấm vào (component React), hiển thị kết quả và lỗi | `src/components/*.tsx`, `src/styles/*.css` |
-| BE | Dữ liệu và quy tắc: lưu, đọc, kiểm tra, tính toán. TypeScript thuần, không dùng React | `src/api/*.ts`, `src/store.ts`, `src/rules.ts` |
+| Vai trò | Làm gì                                                                                | File phụ trách                                            |
+| ------- | ------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Leader  | Khung ứng dụng, kiểu dữ liệu (giao ước giữa FE và BE), chuyển màn hình, kiểm tra cuối | `src/App.tsx`, `src/types.ts`, `docs/api.md`, `README.md` |
+| FE      | Màn hình người dùng nhìn thấy và bấm vào (component React), hiển thị kết quả và lỗi   | `src/components/*.tsx`, `src/styles/*.css`                |
+| BE      | Dữ liệu và quy tắc: lưu, đọc, kiểm tra, tính toán. TypeScript thuần, không dùng React | `src/api/*.ts`, `src/store.ts`, `src/rules.ts`            |
 
 - `src/types.ts` là giao ước giữa FE và BE. Muốn đổi thì FE và BE thống nhất trước, rồi Leader sửa
 - FE chỉ gọi các hàm trong `src/api/`. FE không đọc `localStorage` trực tiếp

@@ -1,0 +1,38 @@
+﻿.people-count {
+  font-size: 0.8em;
+  color: #666;
+}
+
+.people-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.people-error {
+  color: red;
+}
+
+.people-list {
+  list-style: none;
+  padding: 0;
+}
+
+.people-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.people-name {
+  min-width: 120px;
+}
+
+.people button:disabled,
+.people input:disabled {
+  background: #ddd;
+  color: #888;
+  cursor: not-allowed;
+}

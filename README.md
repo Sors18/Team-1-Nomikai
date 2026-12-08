@@ -1,4 +1,4 @@
-# (Tên ứng dụng)
+﻿# Chia hóa đơn tiệc nhậu
 
 - Nhóm: 1
   - Phúc: Tech Lead, FE
@@ -6,11 +6,38 @@
   - Minh: PM
 - Chủ đề: Ứng dụng chia hóa đơn tiệc nhậu cho nhóm bạn, tính tiền mỗi người gồm phí phục vụ và VAT
 - Khách hàng: xR&D
-- Thao tác trình bày: "Bấm 〇〇 thì △△"
+- Thao tác trình bày: Bấm "Chốt hóa đơn" thì hóa đơn bị khóa và tab "Kết quả chia tiền" hiện số tiền mỗi người phải trả (đã cộng phí phục vụ và VAT, làm tròn lên 1.000đ)
 
 ## Cách chạy
 
-Nhấp đúp index.html để mở
+Cần Node.js >= 22.12.
+
+```
+npm install
+npm run dev
+```
+
+Mở địa chỉ Vite in ra (thường là http://localhost:5173). Dữ liệu lưu trong `localStorage` của trình duyệt. Kiểm tra build bằng `npm run build`.
+
+## Demo
+
+1. Tab "Người tham gia": thêm `An` (uống rượu bia) và `Binh` (bỏ chọn "Uống rượu bia")
+2. Tab "Món & gán người": thêm `Bia` 20.000đ × 5 loại "Rượu bia" và `Lẩu` 300.000đ × 1 loại "Món thường"
+3. Gán `Bia` cho An, gán `Lẩu` cho An và Binh. Phí mặc định 5% / 10%
+4. **Bấm "Chốt hóa đơn"**. Các nút thêm/sửa/xóa bị xám
+5. Tab "Kết quả chia tiền": An phải trả 289.000đ, Binh 174.000đ, tổng 463.000đ. Tick "Đã trả" cho An thì "Còn thiếu" còn 174.000đ
+6. Quay lại tab "Món & gán người", bấm "Mở lại hóa đơn" thì sửa tiếp được, trạng thái đã trả vẫn còn
+
+Kiểm tra nhanh các lỗi: gán `Bia` cho Binh hiện `Người này không uống rượu bia`; chốt khi còn món chưa gán hiện `Còn món chưa gán cho ai`.
+
+## Còn lỗi
+
+Đã chạy luồng thêm người → thêm món → gán → nhập phí → chốt → đã trả → mở lại ở tầng `api` (script chạy với `localStorage` giả): kết quả đúng, các quy tắc báo lỗi đúng. Chưa bấm thử trên giao diện trình duyệt. Những điểm còn lại:
+
+- `src/App.tsx` dùng `(window as any).api`, trái quy ước "không dùng `any`"
+- Sau khi mở lại và đổi món/phí, số tiền của người đã đánh dấu "Đã trả" thay đổi nhưng dấu "Đã trả" vẫn giữ nguyên
+- Chốt được hóa đơn khi có người không được gán món nào (họ phải trả 0đ)
+- Chưa có kiểm thử tự động; `npm run build` chỉ kiểm tra kiểu
 
 ## Vai trò và file phụ trách
 

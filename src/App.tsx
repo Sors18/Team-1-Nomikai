@@ -1,8 +1,5 @@
 ﻿import { useState } from 'react'
 import { api } from './api'
-import PeopleView from './components/PeopleView'
-import ItemsView from './components/ItemsView'
-import ResultsView from './components/ResultsView'
 
 if (import.meta.env.DEV) (window as any).api = api
 
@@ -27,9 +24,9 @@ export default function App() {
           </button>
         ))}
       </nav>
-      {tab === 'people' && <PeopleView />}
-      {tab === 'items' && <ItemsView />}
-      {tab === 'results' && <ResultsView />}
+      {tab === 'people' && <p>Màn hình Người tham gia (placeholder)</p>}
+      {tab === 'items' && <p>Màn hình Món & gán người (placeholder)</p>}
+      {tab === 'results' && <p>Màn hình Kết quả chia tiền (placeholder)</p>}
     </main>
   )
 }

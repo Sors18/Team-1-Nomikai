@@ -1,0 +1,50 @@
+.items-form,
+.items-fees {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.items-error {
+  color: red;
+}
+
+.items-list {
+  list-style: none;
+  padding: 0;
+}
+
+.items-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.items-row,
+.items-assignees {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.items-name {
+  min-width: 120px;
+  font-weight: bold;
+}
+
+.items-assignees {
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.items-finalize {
+  margin-top: 12px;
+}
+
+.items button:disabled,
+.items input:disabled,
+.items select:disabled {
+  background: #ddd;
+  color: #888;
+  cursor: not-allowed;
+}
